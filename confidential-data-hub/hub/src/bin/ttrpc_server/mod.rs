@@ -16,7 +16,7 @@ use ttrpc::{asynchronous::TtrpcContext, Code, Error, Status};
 
 use protos::ttrpc::cdh::{
     api::{
-        GetResourceRequest, GetResourceResponse, ImagePullRequest, ImagePullResponse,
+        GetResourceRequest, GetResourceResponse, ImagePullRequest, ImagePullResponse, ImageVerifyRequest, ImageVerifyResponse,
         SecureMountRequest, SecureMountResponse, UnsealSecretInput, UnsealSecretOutput,
     },
     api_ttrpc::{GetResourceService, ImagePullService, SealedSecretService, SecureMountService},
@@ -178,6 +178,23 @@ impl SecureMountService for Server {
 
 #[async_trait]
 impl ImagePullService for Server {
+    async fn verify_image(&self, _ctx: &TtrpcContext, req: ImageVerifyRequest) -> ::ttrpc::Result<ImageVerifyResponse> {
+        let verified = self.hub.verify_image(&req.image_url).await.map_err(|_| {
+            let mut status = Status::new();
+            status.set_code(Code::PERMISSION_DENIED);
+            status.set_message("guest image policy verification failed".into());
+            Error::RpcStatus(status)
+        })?;
+        Ok(ImageVerifyResponse {
+            source_digest: verified.source_digest,
+            manifest_digest: verified.manifest_digest,
+            config_digest: verified.config_digest,
+            layer_digests: verified.layer_digests,
+            diff_ids: verified.diff_ids,
+            ..Default::default()
+        })
+    }
+
     async fn pull_image(
         &self,
         _ctx: &TtrpcContext,

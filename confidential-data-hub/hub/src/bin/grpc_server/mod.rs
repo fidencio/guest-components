@@ -23,7 +23,7 @@ use protos::grpc::cdh::{
         image_pull_service_server::{ImagePullService, ImagePullServiceServer},
         sealed_secret_service_server::{SealedSecretService, SealedSecretServiceServer},
         secure_mount_service_server::{SecureMountService, SecureMountServiceServer},
-        GetResourceRequest, GetResourceResponse, ImagePullRequest, ImagePullResponse,
+        GetResourceRequest, GetResourceResponse, ImagePullRequest, ImagePullResponse, ImageVerifyRequest, ImageVerifyResponse,
         SecureMountRequest, SecureMountResponse, UnsealSecretInput, UnsealSecretOutput,
     },
     keyprovider::{
@@ -122,6 +122,18 @@ impl SecureMountService for Cdh {
 
 #[tonic::async_trait]
 impl ImagePullService for Cdh {
+    async fn verify_image(&self, request: Request<ImageVerifyRequest>) -> Result<Response<ImageVerifyResponse>, Status> {
+        let verified = self.inner.verify_image(&request.into_inner().image_url).await
+            .map_err(|_| Status::permission_denied("guest image policy verification failed"))?;
+        Result::Ok(Response::new(ImageVerifyResponse {
+            source_digest: verified.source_digest,
+            manifest_digest: verified.manifest_digest,
+            config_digest: verified.config_digest,
+            layer_digests: verified.layer_digests,
+            diff_ids: verified.diff_ids,
+        }))
+    }
+
     async fn pull_image(
         &self,
         request: Request<ImagePullRequest>,

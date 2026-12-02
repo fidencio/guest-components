@@ -50,6 +50,20 @@ service SecureMountService {
     rpc SecureMount(SecureMountRequest) returns (SecureMountResponse) {};
 }
 
+// Policy verification and metadata fetch only; no layer download or mount.
+message ImageVerifyRequest {
+    string image_url = 1;
+}
+
+message ImageVerifyResponse {
+    string source_digest = 1;
+    string manifest_digest = 2;
+    string config_digest = 3;
+    repeated string layer_digests = 4;
+    repeated string diff_ids = 5;
+}
+
 service ImagePullService {
+    rpc VerifyImage(ImageVerifyRequest) returns (ImageVerifyResponse) {};
     rpc PullImage(ImagePullRequest) returns (ImagePullResponse) {};
 }

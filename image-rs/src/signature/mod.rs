@@ -126,6 +126,41 @@ impl SignatureValidator {
         manifest_list_digest: Option<&str>,
         auth: &RegistryAuth,
     ) -> SignatureResult<()> {
+        self.check_requirements(
+            image_reference,
+            image_digest,
+            manifest_list_digest,
+            auth,
+            false,
+        )
+        .await
+    }
+
+    pub(crate) async fn check_required_cosign_signature(
+        &self,
+        image_reference: &str,
+        image_digest: &str,
+        manifest_list_digest: Option<&str>,
+        auth: &RegistryAuth,
+    ) -> SignatureResult<()> {
+        self.check_requirements(
+            image_reference,
+            image_digest,
+            manifest_list_digest,
+            auth,
+            true,
+        )
+        .await
+    }
+
+    async fn check_requirements(
+        &self,
+        image_reference: &str,
+        image_digest: &str,
+        manifest_list_digest: Option<&str>,
+        auth: &RegistryAuth,
+        require_cosign: bool,
+    ) -> SignatureResult<()> {
         let reference = oci_client::Reference::try_from(image_reference)
             .map_err(|_| SignatureError::IllegalImageReference(image_reference.to_string()))?;
         let mut image = Image::default_with_reference(reference);
@@ -141,6 +176,17 @@ impl SignatureValidator {
 
         // Get the policy set that matches the image.
         let reqs = self.policy.requirements_for_image(&image);
+        if require_cosign
+            && !reqs
+                .iter()
+                .any(|req| matches!(req, PolicyReqType::Cosign(_)))
+        {
+            return Err(SignatureError::DeniedByPolicy {
+                source: anyhow::anyhow!(
+                    "publisher verification requires an applicable sigstoreSigned rule"
+                ),
+            });
+        }
         if reqs.is_empty() {
             // Note that if no policy covers the image, the image is considered to be allowed.
             return Ok(());

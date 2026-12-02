@@ -30,6 +30,10 @@ pub trait DataHub {
 
     async fn secure_mount(&self, storage: Storage) -> Result<String>;
 
+    /// Verify the configured image policy and fetch OCI metadata, without layers.
+    async fn verify_image(&self, image_url: &str)
+        -> Result<image_rs::image::VerifiedImageMetadata>;
+
     /// Pull image of image url (reference), and place the merged layers in the `bundle_path/rootfs`
     async fn pull_image(&self, _image_url: &str, _bundle_path: &str) -> Result<String>;
 }

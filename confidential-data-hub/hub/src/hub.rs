@@ -105,6 +105,20 @@ impl DataHub for Hub {
         Ok(res)
     }
 
+    async fn verify_image(
+        &self,
+        image_url: &str,
+    ) -> Result<image_rs::image::VerifiedImageMetadata> {
+        let client = self
+            .image_client
+            .get_or_try_init(
+                || async move { initialize_image_client(self.config.image.clone()).await },
+            )
+            .await?;
+        let metadata = client.lock().await.verify_image_metadata(image_url).await?;
+        Ok(metadata)
+    }
+
     async fn pull_image(&self, image_url: &str, bundle_path: &str) -> Result<String> {
         let client = self
             .image_client

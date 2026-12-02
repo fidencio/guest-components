@@ -1068,6 +1068,322 @@ impl ::protobuf::reflect::ProtobufValue for ImagePullResponse {
     type RuntimeType = ::protobuf::reflect::rt::RuntimeTypeMessage<Self>;
 }
 
+// @@protoc_insertion_point(message:api.ImageVerifyRequest)
+#[derive(PartialEq,Clone,Default,Debug)]
+pub struct ImageVerifyRequest {
+    // message fields
+    // @@protoc_insertion_point(field:api.ImageVerifyRequest.image_url)
+    pub image_url: ::std::string::String,
+    // special fields
+    // @@protoc_insertion_point(special_field:api.ImageVerifyRequest.special_fields)
+    pub special_fields: ::protobuf::SpecialFields,
+}
+
+impl<'a> ::std::default::Default for &'a ImageVerifyRequest {
+    fn default() -> &'a ImageVerifyRequest {
+        <ImageVerifyRequest as ::protobuf::Message>::default_instance()
+    }
+}
+
+impl ImageVerifyRequest {
+    pub fn new() -> ImageVerifyRequest {
+        ::std::default::Default::default()
+    }
+
+    fn generated_message_descriptor_data() -> ::protobuf::reflect::GeneratedMessageDescriptorData {
+        let mut fields = ::std::vec::Vec::with_capacity(1);
+        let mut oneofs = ::std::vec::Vec::with_capacity(0);
+        fields.push(::protobuf::reflect::rt::v2::make_simpler_field_accessor::<_, _>(
+            "image_url",
+            |m: &ImageVerifyRequest| { &m.image_url },
+            |m: &mut ImageVerifyRequest| { &mut m.image_url },
+        ));
+        ::protobuf::reflect::GeneratedMessageDescriptorData::new_2::<ImageVerifyRequest>(
+            "ImageVerifyRequest",
+            fields,
+            oneofs,
+        )
+    }
+}
+
+impl ::protobuf::Message for ImageVerifyRequest {
+    const NAME: &'static str = "ImageVerifyRequest";
+
+    fn is_initialized(&self) -> bool {
+        true
+    }
+
+    fn merge_from(&mut self, is: &mut ::protobuf::CodedInputStream<'_>) -> ::protobuf::Result<()> {
+        while let Some(tag) = is.read_raw_tag_or_eof()? {
+            match tag {
+                10 => {
+                    self.image_url = is.read_string()?;
+                },
+                tag => {
+                    ::protobuf::rt::read_unknown_or_skip_group(tag, is, self.special_fields.mut_unknown_fields())?;
+                },
+            };
+        }
+        ::std::result::Result::Ok(())
+    }
+
+    // Compute sizes of nested messages
+    #[allow(unused_variables)]
+    fn compute_size(&self) -> u64 {
+        let mut my_size = 0;
+        if !self.image_url.is_empty() {
+            my_size += ::protobuf::rt::string_size(1, &self.image_url);
+        }
+        my_size += ::protobuf::rt::unknown_fields_size(self.special_fields.unknown_fields());
+        self.special_fields.cached_size().set(my_size as u32);
+        my_size
+    }
+
+    fn write_to_with_cached_sizes(&self, os: &mut ::protobuf::CodedOutputStream<'_>) -> ::protobuf::Result<()> {
+        if !self.image_url.is_empty() {
+            os.write_string(1, &self.image_url)?;
+        }
+        os.write_unknown_fields(self.special_fields.unknown_fields())?;
+        ::std::result::Result::Ok(())
+    }
+
+    fn special_fields(&self) -> &::protobuf::SpecialFields {
+        &self.special_fields
+    }
+
+    fn mut_special_fields(&mut self) -> &mut ::protobuf::SpecialFields {
+        &mut self.special_fields
+    }
+
+    fn new() -> ImageVerifyRequest {
+        ImageVerifyRequest::new()
+    }
+
+    fn clear(&mut self) {
+        self.image_url.clear();
+        self.special_fields.clear();
+    }
+
+    fn default_instance() -> &'static ImageVerifyRequest {
+        static instance: ImageVerifyRequest = ImageVerifyRequest {
+            image_url: ::std::string::String::new(),
+            special_fields: ::protobuf::SpecialFields::new(),
+        };
+        &instance
+    }
+}
+
+impl ::protobuf::MessageFull for ImageVerifyRequest {
+    fn descriptor() -> ::protobuf::reflect::MessageDescriptor {
+        static descriptor: ::protobuf::rt::Lazy<::protobuf::reflect::MessageDescriptor> = ::protobuf::rt::Lazy::new();
+        descriptor.get(|| file_descriptor().message_by_package_relative_name("ImageVerifyRequest").unwrap()).clone()
+    }
+}
+
+impl ::std::fmt::Display for ImageVerifyRequest {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        ::protobuf::text_format::fmt(self, f)
+    }
+}
+
+impl ::protobuf::reflect::ProtobufValue for ImageVerifyRequest {
+    type RuntimeType = ::protobuf::reflect::rt::RuntimeTypeMessage<Self>;
+}
+
+// @@protoc_insertion_point(message:api.ImageVerifyResponse)
+#[derive(PartialEq,Clone,Default,Debug)]
+pub struct ImageVerifyResponse {
+    // message fields
+    // @@protoc_insertion_point(field:api.ImageVerifyResponse.source_digest)
+    pub source_digest: ::std::string::String,
+    // @@protoc_insertion_point(field:api.ImageVerifyResponse.manifest_digest)
+    pub manifest_digest: ::std::string::String,
+    // @@protoc_insertion_point(field:api.ImageVerifyResponse.config_digest)
+    pub config_digest: ::std::string::String,
+    // @@protoc_insertion_point(field:api.ImageVerifyResponse.layer_digests)
+    pub layer_digests: ::std::vec::Vec<::std::string::String>,
+    // @@protoc_insertion_point(field:api.ImageVerifyResponse.diff_ids)
+    pub diff_ids: ::std::vec::Vec<::std::string::String>,
+    // special fields
+    // @@protoc_insertion_point(special_field:api.ImageVerifyResponse.special_fields)
+    pub special_fields: ::protobuf::SpecialFields,
+}
+
+impl<'a> ::std::default::Default for &'a ImageVerifyResponse {
+    fn default() -> &'a ImageVerifyResponse {
+        <ImageVerifyResponse as ::protobuf::Message>::default_instance()
+    }
+}
+
+impl ImageVerifyResponse {
+    pub fn new() -> ImageVerifyResponse {
+        ::std::default::Default::default()
+    }
+
+    fn generated_message_descriptor_data() -> ::protobuf::reflect::GeneratedMessageDescriptorData {
+        let mut fields = ::std::vec::Vec::with_capacity(5);
+        let mut oneofs = ::std::vec::Vec::with_capacity(0);
+        fields.push(::protobuf::reflect::rt::v2::make_simpler_field_accessor::<_, _>(
+            "source_digest",
+            |m: &ImageVerifyResponse| { &m.source_digest },
+            |m: &mut ImageVerifyResponse| { &mut m.source_digest },
+        ));
+        fields.push(::protobuf::reflect::rt::v2::make_simpler_field_accessor::<_, _>(
+            "manifest_digest",
+            |m: &ImageVerifyResponse| { &m.manifest_digest },
+            |m: &mut ImageVerifyResponse| { &mut m.manifest_digest },
+        ));
+        fields.push(::protobuf::reflect::rt::v2::make_simpler_field_accessor::<_, _>(
+            "config_digest",
+            |m: &ImageVerifyResponse| { &m.config_digest },
+            |m: &mut ImageVerifyResponse| { &mut m.config_digest },
+        ));
+        fields.push(::protobuf::reflect::rt::v2::make_vec_simpler_accessor::<_, _>(
+            "layer_digests",
+            |m: &ImageVerifyResponse| { &m.layer_digests },
+            |m: &mut ImageVerifyResponse| { &mut m.layer_digests },
+        ));
+        fields.push(::protobuf::reflect::rt::v2::make_vec_simpler_accessor::<_, _>(
+            "diff_ids",
+            |m: &ImageVerifyResponse| { &m.diff_ids },
+            |m: &mut ImageVerifyResponse| { &mut m.diff_ids },
+        ));
+        ::protobuf::reflect::GeneratedMessageDescriptorData::new_2::<ImageVerifyResponse>(
+            "ImageVerifyResponse",
+            fields,
+            oneofs,
+        )
+    }
+}
+
+impl ::protobuf::Message for ImageVerifyResponse {
+    const NAME: &'static str = "ImageVerifyResponse";
+
+    fn is_initialized(&self) -> bool {
+        true
+    }
+
+    fn merge_from(&mut self, is: &mut ::protobuf::CodedInputStream<'_>) -> ::protobuf::Result<()> {
+        while let Some(tag) = is.read_raw_tag_or_eof()? {
+            match tag {
+                10 => {
+                    self.source_digest = is.read_string()?;
+                },
+                18 => {
+                    self.manifest_digest = is.read_string()?;
+                },
+                26 => {
+                    self.config_digest = is.read_string()?;
+                },
+                34 => {
+                    self.layer_digests.push(is.read_string()?);
+                },
+                42 => {
+                    self.diff_ids.push(is.read_string()?);
+                },
+                tag => {
+                    ::protobuf::rt::read_unknown_or_skip_group(tag, is, self.special_fields.mut_unknown_fields())?;
+                },
+            };
+        }
+        ::std::result::Result::Ok(())
+    }
+
+    // Compute sizes of nested messages
+    #[allow(unused_variables)]
+    fn compute_size(&self) -> u64 {
+        let mut my_size = 0;
+        if !self.source_digest.is_empty() {
+            my_size += ::protobuf::rt::string_size(1, &self.source_digest);
+        }
+        if !self.manifest_digest.is_empty() {
+            my_size += ::protobuf::rt::string_size(2, &self.manifest_digest);
+        }
+        if !self.config_digest.is_empty() {
+            my_size += ::protobuf::rt::string_size(3, &self.config_digest);
+        }
+        for value in &self.layer_digests {
+            my_size += ::protobuf::rt::string_size(4, &value);
+        };
+        for value in &self.diff_ids {
+            my_size += ::protobuf::rt::string_size(5, &value);
+        };
+        my_size += ::protobuf::rt::unknown_fields_size(self.special_fields.unknown_fields());
+        self.special_fields.cached_size().set(my_size as u32);
+        my_size
+    }
+
+    fn write_to_with_cached_sizes(&self, os: &mut ::protobuf::CodedOutputStream<'_>) -> ::protobuf::Result<()> {
+        if !self.source_digest.is_empty() {
+            os.write_string(1, &self.source_digest)?;
+        }
+        if !self.manifest_digest.is_empty() {
+            os.write_string(2, &self.manifest_digest)?;
+        }
+        if !self.config_digest.is_empty() {
+            os.write_string(3, &self.config_digest)?;
+        }
+        for v in &self.layer_digests {
+            os.write_string(4, &v)?;
+        };
+        for v in &self.diff_ids {
+            os.write_string(5, &v)?;
+        };
+        os.write_unknown_fields(self.special_fields.unknown_fields())?;
+        ::std::result::Result::Ok(())
+    }
+
+    fn special_fields(&self) -> &::protobuf::SpecialFields {
+        &self.special_fields
+    }
+
+    fn mut_special_fields(&mut self) -> &mut ::protobuf::SpecialFields {
+        &mut self.special_fields
+    }
+
+    fn new() -> ImageVerifyResponse {
+        ImageVerifyResponse::new()
+    }
+
+    fn clear(&mut self) {
+        self.source_digest.clear();
+        self.manifest_digest.clear();
+        self.config_digest.clear();
+        self.layer_digests.clear();
+        self.diff_ids.clear();
+        self.special_fields.clear();
+    }
+
+    fn default_instance() -> &'static ImageVerifyResponse {
+        static instance: ImageVerifyResponse = ImageVerifyResponse {
+            source_digest: ::std::string::String::new(),
+            manifest_digest: ::std::string::String::new(),
+            config_digest: ::std::string::String::new(),
+            layer_digests: ::std::vec::Vec::new(),
+            diff_ids: ::std::vec::Vec::new(),
+            special_fields: ::protobuf::SpecialFields::new(),
+        };
+        &instance
+    }
+}
+
+impl ::protobuf::MessageFull for ImageVerifyResponse {
+    fn descriptor() -> ::protobuf::reflect::MessageDescriptor {
+        static descriptor: ::protobuf::rt::Lazy<::protobuf::reflect::MessageDescriptor> = ::protobuf::rt::Lazy::new();
+        descriptor.get(|| file_descriptor().message_by_package_relative_name("ImageVerifyResponse").unwrap()).clone()
+    }
+}
+
+impl ::std::fmt::Display for ImageVerifyResponse {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        ::protobuf::text_format::fmt(self, f)
+    }
+}
+
+impl ::protobuf::reflect::ProtobufValue for ImageVerifyResponse {
+    type RuntimeType = ::protobuf::reflect::rt::RuntimeTypeMessage<Self>;
+}
+
 static file_descriptor_proto_data: &'static [u8] = b"\
     \n\tapi.proto\x12\x03api\"+\n\x11UnsealSecretInput\x12\x16\n\x06secret\
     \x18\x01\x20\x01(\x0cR\x06secret\"2\n\x12UnsealSecretOutput\x12\x1c\n\tp\
@@ -1083,13 +1399,20 @@ static file_descriptor_proto_data: &'static [u8] = b"\
     MountResponse\"P\n\x10ImagePullRequest\x12\x1b\n\timage_url\x18\x01\x20\
     \x01(\tR\x08imageUrl\x12\x1f\n\x0bbundle_path\x18\x02\x20\x01(\tR\nbundl\
     ePath\"<\n\x11ImagePullResponse\x12'\n\x0fmanifest_digest\x18\x01\x20\
-    \x01(\tR\x0emanifestDigest2V\n\x13SealedSecretService\x12?\n\x0cUnsealSe\
-    cret\x12\x16.api.UnsealSecretInput\x1a\x17.api.UnsealSecretOutput2V\n\
-    \x12GetResourceService\x12@\n\x0bGetResource\x12\x17.api.GetResourceRequ\
-    est\x1a\x18.api.GetResourceResponse2V\n\x12SecureMountService\x12@\n\x0b\
-    SecureMount\x12\x17.api.SecureMountRequest\x1a\x18.api.SecureMountRespon\
-    se2N\n\x10ImagePullService\x12:\n\tPullImage\x12\x15.api.ImagePullReques\
-    t\x1a\x16.api.ImagePullResponseb\x06proto3\
+    \x01(\tR\x0emanifestDigest\"1\n\x12ImageVerifyRequest\x12\x1b\n\timage_u\
+    rl\x18\x01\x20\x01(\tR\x08imageUrl\"\xc8\x01\n\x13ImageVerifyResponse\
+    \x12#\n\rsource_digest\x18\x01\x20\x01(\tR\x0csourceDigest\x12'\n\x0fman\
+    ifest_digest\x18\x02\x20\x01(\tR\x0emanifestDigest\x12#\n\rconfig_digest\
+    \x18\x03\x20\x01(\tR\x0cconfigDigest\x12#\n\rlayer_digests\x18\x04\x20\
+    \x03(\tR\x0clayerDigests\x12\x19\n\x08diff_ids\x18\x05\x20\x03(\tR\x07di\
+    ffIds2V\n\x13SealedSecretService\x12?\n\x0cUnsealSecret\x12\x16.api.Unse\
+    alSecretInput\x1a\x17.api.UnsealSecretOutput2V\n\x12GetResourceService\
+    \x12@\n\x0bGetResource\x12\x17.api.GetResourceRequest\x1a\x18.api.GetRes\
+    ourceResponse2V\n\x12SecureMountService\x12@\n\x0bSecureMount\x12\x17.ap\
+    i.SecureMountRequest\x1a\x18.api.SecureMountResponse2\x90\x01\n\x10Image\
+    PullService\x12@\n\x0bVerifyImage\x12\x17.api.ImageVerifyRequest\x1a\x18\
+    .api.ImageVerifyResponse\x12:\n\tPullImage\x12\x15.api.ImagePullRequest\
+    \x1a\x16.api.ImagePullResponseb\x06proto3\
 ";
 
 /// `FileDescriptorProto` object which was a source for this generated file
@@ -1107,7 +1430,7 @@ pub fn file_descriptor() -> &'static ::protobuf::reflect::FileDescriptor {
     file_descriptor.get(|| {
         let generated_file_descriptor = generated_file_descriptor_lazy.get(|| {
             let mut deps = ::std::vec::Vec::with_capacity(0);
-            let mut messages = ::std::vec::Vec::with_capacity(8);
+            let mut messages = ::std::vec::Vec::with_capacity(10);
             messages.push(UnsealSecretInput::generated_message_descriptor_data());
             messages.push(UnsealSecretOutput::generated_message_descriptor_data());
             messages.push(GetResourceRequest::generated_message_descriptor_data());
@@ -1116,6 +1439,8 @@ pub fn file_descriptor() -> &'static ::protobuf::reflect::FileDescriptor {
             messages.push(SecureMountResponse::generated_message_descriptor_data());
             messages.push(ImagePullRequest::generated_message_descriptor_data());
             messages.push(ImagePullResponse::generated_message_descriptor_data());
+            messages.push(ImageVerifyRequest::generated_message_descriptor_data());
+            messages.push(ImageVerifyResponse::generated_message_descriptor_data());
             let mut enums = ::std::vec::Vec::with_capacity(0);
             ::protobuf::reflect::GeneratedFileDescriptor::new_generated(
                 file_descriptor_proto(),
